@@ -1,0 +1,29 @@
+COMO GERAR O APK - HYZER GANGS 0.1
+
+1. Use um conversor HTML to APK que aceite um projeto ZIP com várias pastas.
+2. Envie o ZIP. O index.html precisa ficar na raiz que o conversor espera.
+   Se ele reclamar, compacte o CONTEÚDO da pasta HYZER_GANGS_0.1, sem a pasta externa.
+3. Preencha os campos usando android/configuracao.json.
+4. Ative: JavaScript, armazenamento local (DOM Storage) e seleção de arquivos.
+5. Orientação: retrato. Ícone: icon.png.
+
+TESTE NO APK ANTES DE DISTRIBUIR
+- Crie uma carreira, feche o app por completo e abra de novo: ela deve continuar lá.
+  Se sumir, o conversor está sem DOM Storage.
+- Na criação de gangue, toque em "Foto da galeria". Se nada abrir, o conversor não
+  suporta seleção de arquivos; as imagens prontas funcionam do mesmo jeito.
+- Teste o botão voltar do aparelho (o comportamento depende do conversor).
+
+SAVES
+Os dados ficam no aparelho. Limpar os dados do app ou desinstalar apaga as carreiras.
+Mantenha o mesmo nome de pacote ao atualizar.
+
+INTERNET E ATUALIZAÇÕES
+- Ative a permissão de internet no conversor.
+- O servidor precisa usar HTTPS e responder com o cabeçalho CORS
+  Access-Control-Allow-Origin (o app abre de um arquivo local) e permitir o
+  cabeçalho Authorization.
+- Instalar um APK baixado depende do conversor. Se o botão Instalar não funcionar,
+  use "Baixar pelo navegador".
+- Gere todas as versões com o MESMO nome de pacote e a MESMA assinatura do APK,
+  senão o Android não atualiza por cima e as carreiras se perdem ao reinstalar.

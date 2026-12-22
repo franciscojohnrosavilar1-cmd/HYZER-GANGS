@@ -1,0 +1,11 @@
+{
+  "name": "HYZER GANGS",
+  "short_name": "HYZER",
+  "version": "0.1",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0710",
+  "theme_color": "#0a0710",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -1,0 +1,44 @@
+HYZER GANGS 0.1
+Simulador fictício de carreira e gerenciamento de organizações.
+
+TESTAR NO CELULAR
+Extraia o ZIP inteiro e abra index.html no navegador, ou gere o APK
+(veja android/GUIA_APK.txt).
+
+ESTRUTURA: 29 arquivos, 3 pastas
+Raiz (5): index.html, style.css, manifest.json, icon.png, LEIA-ME.txt
+js/ (16): config core images server ui auth career ranks members economy
+          combat map store updater sound main
+android/ (3): android.js configuracao.json GUIA_APK.txt
+modelo_ia/ (5): personalidade memoria relacoes decisoes motor
+
+LIGAR O SERVIDOR
+Em js/config.js preencha "servidor" (HTTPS) e "chavePublica" (JWK) ANTES de
+gerar o APK. Sem isso, verificação, loja e atualizações ficam desativadas.
+A chave privada, senhas e dados bancários ficam SOMENTE no servidor.
+
+CONTRATO DO SERVIDOR (ainda precisa ser criado)
+POST /conta/iniciar {nome,email}   -> {desafioUrl}
+     A página faz o desafio humano e envia o código por e-mail.
+POST /conta/confirmar {email,codigo} -> {ok, token}
+POST /loja/criar {produto,metodo}  -> metodo "pix": {pixCopiaECola}
+                                      metodo "picpay": {url} (checkout do PicPay)
+GET  /loja/direitos                -> {payload, assinatura}
+     payload é o texto JSON {"email":"...","itens":["carreiras10"]}
+     Só inclua um item depois que o intermediador confirmar o pagamento.
+GET  /atualizacao.json             ->
+     {"conteudo":{"versao":2,"url":"pacote.json","bytes":123,"assinatura":"..."},
+      "apk":{"versaoCodigo":2,"versaoNome":"0.2","novidades":[],"correcoes":[],
+             "bytes":123,"url":"hyzer.apk","assinatura":"..."}}
+Rotas de conta e loja recebem o cabeçalho "Authorization: Bearer <token>".
+Assinaturas: ECDSA P-256 com SHA-256, formato r||s, em base64.
+
+PACOTE DE ATUALIZAÇÃO (sempre completo, com tudo o que veio antes)
+{"versao":2,"apkMinimo":1,"css":"...","dados":{"config":{},"regioes":[],
+ "gangues":[],"eventos":[],"produtos":[]},"scripts":["..."]}
+Todos os campos, menos "versao", são opcionais. Regiões e gangues só podem
+ganhar itens no final da lista.
+
+PAGAMENTOS
+A conta do intermediador e o recebimento (Nubank) devem ser configurados por um
+responsável adulto, seguindo as regras do banco e do serviço de pagamento.

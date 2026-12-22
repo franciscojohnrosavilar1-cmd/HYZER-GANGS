@@ -1,0 +1,16 @@
+{
+  "observacao": "Referência para preencher o conversor HTML to APK. O jogo não lê este arquivo.",
+  "nomeDoApp": "HYZER GANGS",
+  "pacoteSugerido": "com.hyzergangs.game",
+  "versaoNome": "0.1",
+  "versaoCodigo": 1,
+  "paginaInicial": "index.html",
+  "icone": "icon.png",
+  "orientacao": "retrato",
+  "telaCheia": false,
+  "javascript": true,
+  "armazenamentoLocal": true,
+  "selecaoDeArquivos": true,
+  "permissaoInternet": true,
+  "zoomDoNavegador": false
+}
